@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CharitableApi-UOW.DataService/CharitableApi-UOW.DataService.csproj" />
+  <Project Path="CharitableApi-UOW.Entities/CharitableApi-UOW.Entities.csproj" />
+  <Project Path="CharitableApi-UOW/CharitableApi-UOW.Api.csproj" />
+</Solution>

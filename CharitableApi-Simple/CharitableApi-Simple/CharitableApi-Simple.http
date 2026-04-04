@@ -1,0 +1,6 @@
+@CharitableApi_Simple_HostAddress = http://localhost:5157
+
+GET {{CharitableApi_Simple_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

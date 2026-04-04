@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CheritableApi-CleanArch-CQRS.Api/CheritableApi-CleanArch-CQRS.Api.csproj" />
+  <Project Path="CheritableApi-CleanArch-CQRS.Application/CheritableApi-CleanArch-CQRS.Application.csproj" />
+  <Project Path="CheritableApi-CleanArch-CQRS.Core/CheritableApi-CleanArch-CQRS.Core.csproj" />
+  <Project Path="CheritableApi-CleanArch-CQRS.Infrastructure/CheritableApi-CleanArch-CQRS.Infrastructure.csproj" />
+</Solution>
