@@ -3,10 +3,8 @@ using CheritableApi_CleanArch_CQRS.Core.Interfaces;
 using CheritableApi_CleanArch_CQRS.Core.Models;
 using CheritableApi_CleanArch_CQRS.Core.Request;
 using CheritableApi_CleanArch_CQRS.Core.Response;
+using FluentValidation;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CheritableApi_CleanArch_CQRS.Application.Commands
 {
@@ -24,7 +22,7 @@ namespace CheritableApi_CleanArch_CQRS.Application.Commands
             if (!allowedExtenstions.Contains(Path.GetExtension(request.familyRequest.Photo.FileName).ToLower()))
                 throw new InvalidOperationException("Not Allowed Extensions");
 
-            if(request.familyRequest.Photo.Length > maxAllowedPosterSize)
+            if (request.familyRequest.Photo.Length > maxAllowedPosterSize)
                 throw new InvalidOperationException("Max Allowed Size is 1MB");
 
             using var dateStream = new MemoryStream();
@@ -41,3 +39,4 @@ namespace CheritableApi_CleanArch_CQRS.Application.Commands
         }
     }
 }
+

@@ -1,0 +1,22 @@
+[ Global Error Handling & Problem Details & FluentValidation]
+-------------------------------------------------------------
+Steps : 
+
+1- Download packages :
+	- FluentValidation 
+	- FlunetValidation Dependency Injection (if needed)
+	- Microsoft.AspNetCore.Diogonistcs (To use IExceptionHandler)
+
+2- in Application: make folder contain:-
+	- CustomValidationException
+	- ValidatonBehaviors
+
+3- in Infrastructure: make folder contain:-
+	- GlobalExceptionHandler
+
+4- Add services in DependencyInjection in Infarastructure :
+	-> services.AddProblemDetails();
+	-> services.AddExceptionHandler<GlobalExceptionHandler>();
+
+5- Add middleware in Program.cs:
+	-> app.UseExceptionHandler();

@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="ErrorHandling&amp;FluentValidatiion.txt" />
+    <File Path="ResultPattern.txt" />
+  </Folder>
   <Project Path="CheritableApi-CleanArch-CQRS.Api/CheritableApi-CleanArch-CQRS.Api.csproj" />
   <Project Path="CheritableApi-CleanArch-CQRS.Application/CheritableApi-CleanArch-CQRS.Application.csproj" />
   <Project Path="CheritableApi-CleanArch-CQRS.Core/CheritableApi-CleanArch-CQRS.Core.csproj" />

@@ -1,0 +1,57 @@
+﻿@model MonthlyRecordRequest
+
+@{
+    ViewData["Title"] = "تعديل الاشتراك الشهري";
+    SelectList Users = new(Model.Members, "Id", "MemberName");
+}
+
+<h3>تعديل الاشتراك الشهري</h3>
+
+<a asp-action="Index" asp-controller="MonthlyRecord" class="btn btn-info mt-4">عودة الى القائمة</a>
+
+<form asp-controller="MonthlyRecord" asp-action="Edit" >
+    <div>
+        <div>
+            <label asp-for="MemberId" class="form-label mt-4">اسم العضو</label>
+            <select class="form-select" asp-for="MemberId" asp-items="Users" id="MemberId" 
+                    onchange="getUnpaidMonths()"
+                    data-placeholder="اختار العضو" data-minimum-results-for-search="Infinity">
+                <option value="">اختار العضو</option>
+            </select>
+            <span asp-validation-for="MemberId" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div>
+        <label asp-for="Month" class="form-label mt-4">الشهر</label>
+        <select asp-for="Month" name="Month" id="Month" class="form-control">
+            <option value="@((int)Model.Month)">@Model.Month</option>
+        </select>
+        <span asp-validation-for="Month" class="text-danger"></span>
+    </div>
+
+
+
+    <div>
+        <label asp-for="Year" class="form-label mt-4">السنة</label>
+        <input asp-for="Year" type="text" class="form-control" placeholder="السنة">
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Amount" class="form-label mt-4">قيمة الاشتراك الشهري</label>
+        <input asp-for="Amount" type="text" class="form-control" placeholder="القيمة">
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-primary mt-4">تعديل</button>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/unpaid-months-onload.js"></script>
+    <script src="~/js/unpaid-months-onchange.js"></script>
+}

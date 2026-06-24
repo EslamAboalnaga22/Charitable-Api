@@ -1,0 +1,29 @@
+﻿@model UpdateFamilyRequest
+
+@{
+    ViewData["Title"] = "تعديل العائلة";
+}
+
+<h3>تعديل العائلة</h3>
+
+<a asp-action="Index" class="btn btn-info mt-4">عودة الى القائمة</a>
+
+<form asp-controller="Family" asp-action="Edit" enctype="multipart/form-data">
+    <div>
+        <label asp-for="Name" class="form-label mt-4">اسم العائلة</label>
+        <input asp-for="Name" type="text" class="form-control" placeholder="Name">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Photo" for="formFile" class="form-label mt-4">صورة</label>
+        <input asp-for="Photo" class="form-control" type="file" id="formFile">
+        <span asp-validation-for="Photo" class="text-danger"></span>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary mt-4">تعديل</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

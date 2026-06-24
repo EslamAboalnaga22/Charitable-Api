@@ -1,0 +1,13 @@
+[ Result Pattern ]
+-------------------------------------------------------------
+Steps : 
+
+1- in Application: make folder contain:-
+	- Error Class
+	- Resutl Class
+
+2- Then Modifiy Code in Command & Query To Use That Patter
+	- We Use That In : (GetByIdFamilyQuery)
+
+3- Then We Might Modifiy Code In Controller To Use That Pattern
+	- We Use That In : (GetByIdFamilyController)

@@ -2,6 +2,7 @@
 using CheritableApi_CleanArch_CQRS.Core.Interfaces;
 using CheritableApi_CleanArch_CQRS.Core.Models;
 using CheritableApi_CleanArch_CQRS.Infrastructure.Data;
+using CheritableApi_CleanArch_CQRS.Infrastructure.GlobalErrorHandling;
 using CheritableApi_CleanArch_CQRS.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -20,9 +21,14 @@ namespace CheritableApi_CleanArch_CQRS.Infrastructure
                 opt.UseSqlServer(connectionString);
             });
 
+            services.AddProblemDetails();
+            services.AddExceptionHandler<GlobalExceptionHandler>();
+
             services.AddScoped<IAllService<Family>, FamilyService>();
             services.AddScoped<IAllService<Member>, MemberSerivce>();
             services.AddScoped<IAllService<MonthlyRecord>, MonthlyReocrdService>();
+
+
 
             return services;
         }

@@ -1,10 +1,12 @@
 using CheritableApi_CleanArch_CQRS.Api;
+using CheritableApi_CleanArch_CQRS.Infrastructure.GlobalErrorHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -34,6 +36,9 @@ app.UseRateLimiter();
 
 // Request Timeout
 app.UseRequestTimeouts();
+
+// Exception Handling
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 

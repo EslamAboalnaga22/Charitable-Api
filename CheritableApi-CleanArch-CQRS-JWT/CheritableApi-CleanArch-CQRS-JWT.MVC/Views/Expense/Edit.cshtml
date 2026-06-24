@@ -1,0 +1,38 @@
+﻿@model Expense
+
+@{
+    ViewData["Title"] = "تعديل المصروفات";
+}
+
+<h3>تعديل المصروفات</h3>
+
+<a asp-action="Index" asp-controller="Expense" class="btn btn-info mt-4">عودة الى القائمة</a>
+
+<form asp-controller="Expense" asp-action="Edit">
+    <div>
+        <label asp-for="Amount" class="form-label mt-4">القيمة</label>
+        <input asp-for="Amount" type="text" class="form-control" placeholder="القيمة">
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Date" class="form-label mt-4">التاريخ</label>
+        <input asp-for="Date" type="text" class="form-control" placeholder="التاريخ">
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description" class="form-label mt-4">التاريخ</label>
+        <textarea asp-for="Description" rows="2" class="form-control" placeholder="الوصف"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-primary mt-4">تعديل</button>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

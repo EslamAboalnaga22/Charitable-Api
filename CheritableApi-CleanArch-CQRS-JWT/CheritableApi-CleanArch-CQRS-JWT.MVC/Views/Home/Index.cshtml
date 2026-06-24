@@ -1,0 +1,44 @@
+﻿@model FinalReportDetails
+
+@{
+    ViewData["Title"] = "الصفحة الرئيسية";
+}
+
+<div class="d-flex justify-content-around">
+    <div class="card border-danger mb-3" style="max-width: 20rem;">
+        <div class="card-header text-center">اجمالي التبرعات الشهرية</div>
+        <div class="card-body">
+            <h4 class="card-title text-center">@Model.MonthlyRecordAmount</h4>
+        </div>
+    </div>
+
+    <div class="card border-warning mb-3" style="max-width: 20rem;">
+        <div class="card-header text-center">اجمالي الدعم</div>
+        <div class="card-body">
+            <h4 class="card-title text-center">@Model.MonthlySupportAmount</h4>
+        </div>
+    </div>
+
+    <div class="card border-info mb-3" style="max-width: 20rem;">
+        <div class="card-header text-center">التبرعات</div>
+        <div class="card-body">
+            <h4 class="card-title text-center">@Model.DonationAmount</h4>
+        </div>
+    </div>
+
+    <div class="card border-dark mb-3" style="max-width: 20rem;">
+        <div class="card-header">المصروفات</div>
+        <div class="card-body text-center">
+            <h4 class="card-title text-center">@Model.ExpenseAmount</h4>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center">
+    <div class="card border-light mb-3" style="max-width: 20rem;">
+        <div class="card-header text-center">الاجمالي</div>
+        <div class="card-body">
+            <h4 class="card-title text-center">@Model.FinalAmount</h4>
+        </div>
+    </div>
+</div>

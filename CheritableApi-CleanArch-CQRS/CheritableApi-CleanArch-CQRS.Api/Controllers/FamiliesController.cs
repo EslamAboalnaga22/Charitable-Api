@@ -31,7 +31,7 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
 
         [HttpGet("{id:int}")]
         //[RequestTimeout(500)]
-        [RequestTimeout("LessThanOneSecond")]
+        //[RequestTimeout("LessThanOneSecond")]
         public async Task<IActionResult> GetByIdAsync(CancellationToken cancellationToken,int id)
         {
             if (!ModelState.IsValid)
@@ -42,6 +42,10 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
             var result = await mediator.Send(query);
 
             return Ok(result);
+            //return result.Map<IActionResult>(
+            //    onSuccess: result => Ok(result),
+            //    onFailure: error => BadRequest(error.Message)
+            //);
         }
 
         [HttpPost]

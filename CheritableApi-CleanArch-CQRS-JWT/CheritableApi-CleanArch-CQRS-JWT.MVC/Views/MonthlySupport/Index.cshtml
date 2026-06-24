@@ -1,0 +1,52 @@
+﻿@model List<MonthlySupportDetails>
+
+@{
+    ViewData["Title"] = "الدعم الشهري";
+}
+
+<h3> الدعم الشهري</h3>
+
+<a asp-action="create" class="btn btn-info mt-4">اضافة دعم شهري لشخص</a>
+
+<table class="table table-hover mt-4">
+    <thead>
+        <tr>
+            <th scope="col">الرقم</th>
+            <th scope="col">اسم الدعم</th>
+            <th scope="col">الشهر</th>
+            <th scope="col">السنة</th>
+            <th scope="col">قيمة الاشتراك</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="3" class="text-center text-muted">لا توجد نتائج مطابقة.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <tr class="table-success">
+                    <td>@item.Id</td>
+                    <td>@item.SupportName</td>
+                    <td>@item.Month</td>
+                    <td>@item.Year</td>
+                    <td>@item.Amount</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">تعديل</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">حذف</a>
+                    </td>
+                </tr>
+            }
+        
+        }
+    </tbody>
+</table>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

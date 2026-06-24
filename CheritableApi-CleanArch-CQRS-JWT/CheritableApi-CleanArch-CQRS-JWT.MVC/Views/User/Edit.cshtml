@@ -1,0 +1,69 @@
+﻿@model UpdateUserRequest
+
+@{
+    ViewData["Title"] = "تعديل عضو";
+    SelectList families = new(Model.Families, "Id", "Name");
+}
+
+<h3>تعديل عضو</h3>
+
+<a asp-action="Index" asp-controller="User" class="btn btn-info mt-4">عودة الى القائمة</a>
+
+<form asp-controller="User" asp-action="Edit" enctype="multipart/form-data">
+    <div>
+        <label asp-for="Name" class="form-label mt-4">اسم العضو</label>
+        <input asp-for="Name" type="text" class="form-control" placeholder="اسم">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="FamilyId" class="form-label mt-4">العائلة</label>
+        <select class="form-select" asp-for="FamilyId" asp-items="families"
+                data-placeholder="Select a Family" data-minimum-results-for-search="Infinity">
+            <option value=""></option>
+        </select>
+        <span asp-validation-for="FamilyId" class="text-danger"></span>
+    </div>
+
+    <fieldset>
+        <legend class="mt-4">المسئوليات</legend>
+        <div class="form-check">
+            <input asp-for="IsAdmin" class="form-check-input" type="checkbox" >
+            <label asp-for="IsAdmin" class="form-check-label" >
+                Admin
+            </label>
+        </div>
+        <div class="form-check">
+            <input asp-for="IsUser" class="form-check-input" type="checkbox">
+            <label asp-for="IsUser" class="form-check-label" >
+                User
+            </label>
+        </div>
+    </fieldset>
+
+    <div>
+        <label asp-for="Photo" for="formFile" class="form-label mt-4">صورة العضو</label>
+        <input asp-for="Photo" class="form-control" type="file" id="photo"
+               data-rule-extension="@FileSettings.AllowedExtensions.Replace(".", string.Empty)"
+               data-msg-extension="Not Allowed Extensions"
+               data-rule-filesize="@FileSettings.MaxFileSiezInBytes"
+               data-msg-filesize="Maximum Size is 1MB">
+        <small class="form-text text-muted">Only @FileSettings.AllowedExtensions Files are allowed with max size @FileSettings.MaxFileSiezInMB.</small>
+        <span asp-validation-for="Photo" class="text-danger"></span>
+    </div>
+
+    <div class="">
+        <img class="cover-preview" src="@($"{FileSettings.ImgaesPath}/{Model.CurrentPhoto}")" alt="@Model.CurrentPhoto" style="">
+    </div>
+
+    <div>
+        <button type="submit" asp-action="Edit" class="btn btn-primary mt-4">تعديل</button>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/filesize-validator.js" asp-append-version="true"></script>
+    <script src="~/js/photo-form.js" asp-append-version="true"></script>
+}
