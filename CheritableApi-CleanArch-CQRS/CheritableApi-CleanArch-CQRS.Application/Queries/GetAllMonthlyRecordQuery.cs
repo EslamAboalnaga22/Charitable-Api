@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using CheritableApi_CleanArch_CQRS.Core.Interfaces;
+using CheritableApi_CleanArch_CQRS.Core.Interfaces.Caching;
 using CheritableApi_CleanArch_CQRS.Core.Models;
 using CheritableApi_CleanArch_CQRS.Core.Response;
 using MediatR;
@@ -11,16 +12,24 @@ namespace CheritableApi_CleanArch_CQRS.Application.Queries
 {
     public record GetAllMonthlyRecordQuery() : IRequest<IEnumerable<MonthlyRecordDetails>>;
 
-    public class GetAllMonthlyRecordHandler(IAllService<MonthlyRecord> allService, IMapper mapper) : IRequestHandler<GetAllMonthlyRecordQuery, IEnumerable<MonthlyRecordDetails>>
+    public class GetAllMonthlyRecordHandler(IAllService<MonthlyRecord> allService, IMapper mapper, IRedisCacheService redisCache) : IRequestHandler<GetAllMonthlyRecordQuery, IEnumerable<MonthlyRecordDetails>>
     {
         private readonly IAllService<MonthlyRecord> allService = allService;
         private readonly IMapper mapper = mapper;
+        private readonly IRedisCacheService redisCache = redisCache;
 
         public async Task<IEnumerable<MonthlyRecordDetails>> Handle(GetAllMonthlyRecordQuery request, CancellationToken cancellationToken)
         {
+            var cacheRecords = redisCache.GetData<IEnumerable<MonthlyRecordDetails>>("monthlyRecords");
+
+            if (cacheRecords != null)
+                return cacheRecords;
+
             var monthlyRecords = await allService.GetAll();
 
             var result = mapper.Map<IEnumerable<MonthlyRecordDetails>>(monthlyRecords);
+
+            redisCache.SetData("monthlyRecords", result);
 
             return result;
         }

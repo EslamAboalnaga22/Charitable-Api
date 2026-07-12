@@ -1,0 +1,37 @@
+﻿<div class="d-flex justify-content-center">
+    <table class="table table-hover w-auto text-center">
+        <thead>
+            <tr class="table-primary">
+                <th colspan="2" scope="col">الاجمالي النهائي</th>
+            </tr>
+        </thead>
+        <thead>
+            <tr class="table-primary">
+                <th scope="col">العنوان</th>
+                <th scope="col">المبلغ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">اجمالي التبرعات الشهرية</th>
+                <td>@Model.MonthlyRecordAmount</td>
+            </tr>
+            <tr>
+                <th scope="row">اجمالي الدعم</th>
+                <td>@Model.MonthlySupportAmount</td>
+            </tr>
+            <tr>
+                <th scope="row">التبرعات</th>
+                <td>@Model.DonationAmount</td>
+            </tr>
+            <tr>
+                <th scope="row">المصروفات</th>
+                <td>@Model.ExpenseAmount</td>
+            </tr>
+            <tr class="table-active">
+                <th scope="row">الاجمالي</th>
+                <td>@Model.FinalAmount</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

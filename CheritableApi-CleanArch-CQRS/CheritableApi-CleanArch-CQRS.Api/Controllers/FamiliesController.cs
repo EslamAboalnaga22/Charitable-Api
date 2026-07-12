@@ -95,5 +95,20 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
 
             return Ok(result);
         }
+        [HttpDelete("ClearCacheFamilyHybrid/{id:int}")]
+        public async Task<IActionResult> ClearCacheAsync(int id)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var command = new ClearCacheFamilyCommand(id);
+
+            var result = await mediator.Send(command);
+
+            if (!result)
+                return BadRequest();
+
+            return Ok(result);
+        }
     }
 }

@@ -16,7 +16,7 @@ namespace CheritableApi_CleanArch_CQRS.Infrastructure.Services
 
         public async Task<Member> GetById(int id)
         {
-            return await context.Members.SingleOrDefaultAsync(x => x.Id == id);
+            return await context.Members.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id);
         }
         public async Task<Member> Add(Member member)
         {

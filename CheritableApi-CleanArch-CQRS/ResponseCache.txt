@@ -1,0 +1,18 @@
+[ Response Caching ]
+--------------------
+Steps : 
+
+1- Add Service in Dependency Injection file in Api:
+	- services.AddResponseCaching();
+
+
+2- Add Middleware in program.cs file in Api:
+	- app.UseResponseCaching();
+
+
+3- Add ResponseCache Attribute in Controller or Action Method:	
+	- [ResponseCache(Duration = 120, Location = ResponseCacheLocation.Any)];
+	--> I Used It In MemberController (GetByIdAsync) Method
+
+
+4- Test Use Postman to check if the data is cached and retrieved from cache instead of hitting the database every time.

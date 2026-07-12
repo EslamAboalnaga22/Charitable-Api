@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.RateLimiting;
 using Serilog;
 using System.Threading.RateLimiting;
+using Microsoft.Extensions.DependencyInjection;     
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace CheritableApi_CleanArch_CQRS.Api
 {
@@ -54,6 +56,9 @@ namespace CheritableApi_CleanArch_CQRS.Api
                                     .AllowAnyMethod()
                                     .AllowAnyHeader());
             });
+
+            // Response Caching
+            services.AddResponseCaching();
 
             return services;
         }

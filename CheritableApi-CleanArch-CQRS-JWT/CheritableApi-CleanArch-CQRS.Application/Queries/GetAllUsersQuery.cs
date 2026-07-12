@@ -20,22 +20,12 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
             var result = mapper.Map<IEnumerable<UserDetails>>(members);
 
 
-            var familiesWithTotalAmount = result.GroupBy(x => x.FamilyName).Select(g => new
-            {
-                FamilyName = g.Key,
-                Amount = g.Select(x => x.MonthlyRecords.Select(y => y.Amount))
-                                                        .SelectMany(x => x).Sum()
-            });
-
-            
-
-            //var familiesWithEveryMonth = result.GroupBy(x => x.MonthlyRecords.Select(x => x.Month)
-            //.Select(g => new
+            //var familiesWithTotalAmount = result.GroupBy(x => x.FamilyName).Select(g => new
             //{
-            //    Month = g.Key,
-            //    Amount = g.Select(x => x.Amount).Sum()
+            //    FamilyName = g.Key,
+            //    Amount = g.Select(x => x.MonthlyRecords.Select(y => y.Amount))
+            //                                            .SelectMany(x => x).Sum()
             //});
-
 
             return result;
         }

@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Serilog;
-using Serilog.Configuration;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace CheritableApi_CleanArch_CQRS.Application
 {
@@ -34,6 +34,36 @@ namespace CheritableApi_CleanArch_CQRS.Application
 
             // Fluent Validation
             services.AddValidatorsFromAssembly(typeof(DepencdencyInjection).Assembly);
+
+            // Output Cache
+            services.AddOutputCache(option =>
+            {
+                option.AddBasePolicy(builder =>
+                {
+                     builder.Expire(TimeSpan.FromSeconds(30));
+                });
+
+                option.AddPolicy("MonthlyRecordDetailsPolicy", builder =>
+                {
+                    builder.Expire(TimeSpan.FromSeconds(60));
+                    builder.SetVaryByRouteValue("id");
+                    builder.Tag("monthly-record-id");
+                    builder.SetLocking(true);
+                });
+            });
+
+            // Hybrid Cache
+            services.AddHybridCache(options =>
+            {
+                options.MaximumKeyLength = 30; // 30 characters for cache keys
+
+                options.MaximumPayloadBytes = 1024 * 1024 * 1; // max size can save in payload is 1 MB 
+
+                options.DefaultEntryOptions = new HybridCacheEntryOptions
+                {
+                    Expiration = TimeSpan.FromSeconds(30),
+                };
+            });
 
             return services;
         }

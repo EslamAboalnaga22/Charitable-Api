@@ -1,0 +1,23 @@
+[ In-Memory Caching ]
+---------------------
+Steps : 
+
+1- in Core: make Interface:
+	- IInMemoryService
+	That contain 2 methods: GetData to cahce & SetData from cahce
+
+
+2- in Infrastructure: make Class that implements the interface:
+	- InMemoryService
+
+
+3- Add InMemoryService to DI in Program.cs
+	- services.AddMemoryCache();
+    - services.AddScoped<IInMemeoryService, InMemoryService>();
+
+
+4- Then Modifiy Code In Command or Query Handler to use InMemoryService to cache data
+	- We Use That In : (GetAllMembersController)
+
+
+5- Test Use Postman to check if the data is cached and retrieved from cache instead of hitting the database every time.

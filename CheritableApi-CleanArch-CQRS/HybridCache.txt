@@ -1,0 +1,58 @@
+[ Hybrid Caching ]
+InMemoryCahce + DistributedCache (Redis)
+----------------------------------------
+Steps : 
+
+1- Download Packeage in Application DI: 
+	- Microsoft.Extensions.Caching.Hybrid
+
+
+2- Add Service in Dependency Injection file in Application:
+	- services.AddHybridCache(options =>
+            {
+                options.MaximumKeyLength = 30; // 30 characters for cache keys
+
+                options.MaximumPayloadBytes = 1024 * 1024 * 1; // max size can save in payload is 1 MB 
+
+                options.DefaultEntryOptions = new HybridCacheEntryOptions
+                {
+                    Expiration = TimeSpan.FromSeconds(30),
+                };
+            });
+
+
+3- In Command (GetbyIdFamilyCommand):
+    - Inject HybridCache in Constructor
+
+
+4- In Command (GetbyIdFamilyCommand) , Update Code To Add it in Cache:
+    -  var cacheKey = $"Family_{request.id}";
+
+            var cachedFamily = await hybridCache.GetOrCreateAsync(cacheKey, async t =>
+            {
+                var family = await allService.GetById(request.id);
+
+                if (family == null)
+                    return Result<FamilyDetails>.Failure(new Error("Family not found", "Specified ID was not found."));
+
+                var result = mapper.Map<FamilyDetails>(family);
+
+                return Result<FamilyDetails>.Success(result);
+            },
+                tags: ["family"],
+                cancellationToken: cancellationToken
+                );
+
+
+            return cachedFamily;
+
+
+5- We can also remove Cache By Tag or Key in Command (ClearCacheFamilyCommand):
+    - await hybridCache.RemoveAsync("Family_{request.Id}", cancellationToken);
+    - await hybridCache.RemoveByTagAsync("family", cancellationToken);
+
+
+6- Add ClearCache in Family Controller
+
+
+7- Test Use Postman to check if the data is cached and retrieved from cache instead of hitting the database every time.

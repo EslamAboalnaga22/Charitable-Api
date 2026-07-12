@@ -5,9 +5,7 @@ using CheritableApi_CleanArch_CQRS.Core.Request;
 using CheritableApi_CleanArch_CQRS.Core.Response;
 using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace CheritableApi_CleanArch_CQRS.Application.Commands
 {

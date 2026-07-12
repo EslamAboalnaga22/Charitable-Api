@@ -2,8 +2,8 @@
 using CheritableApi_CleanArch_CQRS.Application.Queries;
 using CheritableApi_CleanArch_CQRS.Core.Request;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace CheritableApi_CleanArch_CQRS.Api.Controllers
 {
@@ -27,6 +27,8 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
         }
 
         [HttpGet("{id:int}")]
+        [OutputCache(PolicyName = "MonthlyRecordDetailsPolicy")]
+        //[OutputCache(Duration = 60)]
         public async Task<IActionResult> GetByIdAsync(int id)
         {
             if (!ModelState.IsValid)

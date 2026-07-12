@@ -1,0 +1,6 @@
+- When U Create User :
+	-- Email : email or national ID number
+	-- Password : national ID number
+
+- Then Make Option To This User To Change Password 
+

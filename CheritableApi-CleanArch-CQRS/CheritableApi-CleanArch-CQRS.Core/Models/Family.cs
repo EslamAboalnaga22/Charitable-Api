@@ -4,7 +4,7 @@
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        public required byte[] Image { get; set; }
+        public byte[] Image { get; set; } = [];
         public virtual ICollection<Member> Members { get; set; } = [];
     }
 }

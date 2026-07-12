@@ -1,5 +1,4 @@
 using CheritableApi_CleanArch_CQRS.Api;
-using CheritableApi_CleanArch_CQRS.Infrastructure.GlobalErrorHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,7 +12,6 @@ builder.Services.AddOpenApi();
 var serviceProvider = builder.Services.BuildServiceProvider();
 
 builder.Services.AddApiDI(builder.Configuration, serviceProvider, builder.Host);
-
 
 var app = builder.Build();
 
@@ -31,18 +29,26 @@ if (app.Environment.IsDevelopment())
 // CORS
 app.UseCors("AllowAll");
 
+// Response Caching
+app.UseResponseCaching();
+
+// Response Caching
+app.UseOutputCache();
+
 // Rate Limiting
 app.UseRateLimiter();
 
 // Request Timeout
 app.UseRequestTimeouts();
 
-// Exception Handling
-app.UseExceptionHandler();
-
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+
+
+// Exception Handling
+//app.UseExceptionHandler();
 
 app.MapControllers();
 

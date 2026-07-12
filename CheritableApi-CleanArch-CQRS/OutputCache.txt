@@ -1,0 +1,39 @@
+[ Output Caching ]
+--------------------
+Steps : 
+
+1- Download Packeage in Application DI: 
+	- Microsoft.AspNetCore.OutputCaching.StackExchangeRedis
+
+
+2- Add Service in Dependency Injection file in Application:
+	- services.AddOutputCache();
+	- services.AddOutputCache(option =>
+            {
+                option.AddBasePolicy(builder =>
+                {
+                     builder.Expire(TimeSpan.FromSeconds(30));
+                });
+
+                option.AddPolicy("MonthlyRecordDetailsPolicy", builder =>
+                {
+                    builder.Expire(TimeSpan.FromSeconds(60));
+                    builder.SetVaryByRouteValue("id");
+                    builder.Tag("monthly-record-id");
+                });
+            });
+
+           
+3- Add Middleware in program.cs file in Api:
+	- app.UseOutputCache();
+
+
+4- Add OutputCache Attribute in Controller or Action Method:	
+    - [OutputCache()]
+    - [OutputCache(Duration = 60)]
+    - [OutputCache(Duration = 60, VaryByQueryKeys = new[] { "id" })]
+	- [OutputCache(PolicyName = "MonthlyRecordDetailsPolicy")]
+	--> I Used It In MonthlyRecordsController (GetByIdAsync) Method
+
+
+5- Test Use Postman to check if the data is cached and retrieved from cache instead of hitting the database every time.

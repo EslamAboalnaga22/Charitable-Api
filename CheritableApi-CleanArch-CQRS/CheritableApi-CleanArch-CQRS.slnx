@@ -1,6 +1,11 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path="DistributedRedisCache.txt" />
     <File Path="ErrorHandling&amp;FluentValidatiion.txt" />
+    <File Path="HybridCache.txt" />
+    <File Path="InMemoryCache.txt" />
+    <File Path="OutputCache.txt" />
+    <File Path="ResponseCache.txt" />
     <File Path="ResultPattern.txt" />
   </Folder>
   <Project Path="CheritableApi-CleanArch-CQRS.Api/CheritableApi-CleanArch-CQRS.Api.csproj" />

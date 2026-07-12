@@ -1,0 +1,41 @@
+[ Distributed Redis Caching ]
+-----------------------------
+Steps : 
+
+1- Download Packeage : 
+	- Microsoft.Extensions.Caching.StackExchangeRedis
+
+2- Add File Called : docker-compose.yml
+	- Add Redis Service in docker-compose.yml
+
+3- Run Command in Terminal: docker-compose up -d
+
+
+4- add in appsettings.json file:
+	"connectionStrings": {
+		"Redis": "localhost:6379" 
+	}
+
+
+5- in Core: make Interface:
+	- IRedisCacheService
+	That contain 2 methods: GetData to cahce & SetData from cahce
+
+
+6- in Infrastructure: make Class that implements the interface:
+	- RedisCacheService
+
+
+7- Add RedisCacheService to DI in Program.cs
+	- services.AddStackExchangeRedisCache(options =>
+	{
+		options.Configuration = "localhost:6379";
+	});
+    - services.AddScoped<IRedisCacheService, RedisCacheService>();
+
+
+8- Then Modifiy Code In Command or Query Handler to use RedisCacheService to cache data
+	- We Use That In : (GetAllMonthlyRecordController)
+
+
+9- Test Use Postman to check if the data is cached and retrieved from cache instead of hitting the database every time.

@@ -21,13 +21,13 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
 
             var result = mapper.Map<IEnumerable<MonthlySupportDetails>>(monthlySupports);
 
-            var monthlyTotals = result.GroupBy(x => x.Month).Select(g => new
-            {
-                Month = g.Key,
-                Amount = g.Select(x => x.Amount).Sum()
-            });
+            //var monthlyTotals = result.GroupBy(x => x.Month).Select(g => new
+            //{
+            //    Month = g.Key,
+            //    Amount = g.Select(x => x.Amount).Sum()
+            //});
 
-            var x = monthlyTotals.Select(x => new { x.Month, x.Amount });
+            //var x = monthlyTotals.Select(x => new { x.Month, x.Amount });
 
             return result;
         }

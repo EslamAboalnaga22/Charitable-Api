@@ -29,6 +29,7 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
         }
 
         [HttpGet("{id:int}")]
+        [ResponseCache(Duration = 120, Location = ResponseCacheLocation.Any)]
         public async Task<IActionResult> GetByIdAsync(int id)
         {
             if (!ModelState.IsValid)

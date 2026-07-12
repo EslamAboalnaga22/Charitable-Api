@@ -18,10 +18,17 @@ namespace CheritableApi_CleanArch_CQRS.Application.Commands
 
         public async Task<MemberDetails> Handle(AddMemberCommand request, CancellationToken cancellationToken)
         {
-            var coverName = await SaveCover(request.MemberRequest.Photo, request.ImagePath);
-
             var result = mapper.Map<Member>(request.MemberRequest);
-            result.Image = coverName;
+
+            var photo = request.MemberRequest.Photo;
+            
+            if(photo != null)
+            {
+                var coverName = await SaveCover(photo, request.ImagePath);
+                result.Image = coverName;
+            }
+
+            result.Image = null!;
 
             var member = await allService.Add(result);
 

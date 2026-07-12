@@ -7,6 +7,9 @@
         public decimal MonthlySupportAmount { get; set; }
         public decimal MonthlyRecordAmount { get; set; }
         public decimal FinalAmount { get; set; }
+        public IEnumerable<(string Month, decimal Amount)> MonthlyTotals { get; set; } = [];
+        public IEnumerable<(string FamilyName, decimal Amount)> FamiliesWithTotalAmount { get; set; } = [];
+        public IEnumerable<(string Month, decimal Amount)> MonthlySupportTotals { get; set; } = [];
 
     }
 }
