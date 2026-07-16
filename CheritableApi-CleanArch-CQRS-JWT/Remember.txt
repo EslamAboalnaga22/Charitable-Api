@@ -2,5 +2,12 @@
 	-- Email : email or national ID number
 	-- Password : national ID number
 
-- Then Make Option To This User To Change Password 
+- Password I allways Test : P@ssword123 or P@ssword1234
+
+سادن خالد
+P@ssword1234
+
+نام
+P@ssword123
+
 

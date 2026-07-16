@@ -19,7 +19,8 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Commands.AuthCommands
             var user = await userManager.FindByNameAsync(request.LoginModel.UserName);
             if (user is not null)
             {
-                // السطر ده هيولد SecurityStamp جديد سليم ويحفظه في الداتا بيز
+                // السطر ده هيولد SecurityStamp
+                // جديد سليم ويحفظه في الداتا بيز
                 await userManager.UpdateSecurityStampAsync(user);
             }
 

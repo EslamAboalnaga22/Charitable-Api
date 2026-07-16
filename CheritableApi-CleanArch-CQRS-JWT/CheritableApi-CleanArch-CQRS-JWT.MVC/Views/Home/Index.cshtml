@@ -4,9 +4,56 @@
     ViewData["Title"] = "الصفحة الرئيسية";
 }
 
+<div>
+    <table class="table table-hover mt-4 ">
+        <thead>
+            <tr>
+                <th scope="col">الرقم</th>
+                <th scope="col">اسم العضو</th>
+                <th scope="col">اسم العائلة</th>
+                <th scope="col">صورة العضو</th>
+                <th scope="col">Jan</th>
+                <th scope="col">Feb</th>
+                <th scope="col">Mar</th>
+                <th scope="col">Apr</th>
+                <th scope="col">May</th>
+                <th scope="col">Jun</th>
+                <th scope="col">Jul</th>
+                <th scope="col">Aug</th>
+                <th scope="col">Sep</th>
+                <th scope="col">Oct</th>
+                <th scope="col">Nov</th>
+                <th scope="col">Dec</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr class="table-success">
+                <td>@Model.UserDetails.Id</td>
+                <td>@Model.UserDetails.MemberName</td>
+                <td>@Model.UserDetails.FamilyName</td>
+                <td>
+                    <img src="@($"{FileSettings.ImgaesPath}/{Model.UserDetails.Image}")" alt="@Model.UserDetails.Image" style="max-width:90px">
+                </td>
+                @foreach (var mon in Model.UserDetails.MonthlyRecords)
+                {
+
+                    <td>@mon.Amount</td>
+                }
+
+                @for (int i = 0; i < 12 - @Model.UserDetails.MonthlyRecords.Count(e => e.Member == Model.UserDetails.MemberName); i++)
+                {
+                    <td>0.0</td>
+                }
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+
 <div class="d-flex justify-content-around">
 
-   
+    
     <partial name="_MonthlyReocrdTable" />
     <partial name="_FamilyAmountTable" />
     <partial name="_MonthlySupportTable" />

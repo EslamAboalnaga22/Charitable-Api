@@ -3,6 +3,7 @@ using CheritableApi_CleanArch_CQRS_JWT.Core.Interfaces;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Models;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Response;
 using MediatR;
+using System.Security.Claims;
 
 namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
 {
@@ -16,7 +17,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
         public async Task<UserDetails> Handle(GetByIdUserQuery request, CancellationToken cancellationToken)
         {
             var member = await allService.GetById(request.id);
-
+            
             var result = mapper.Map<UserDetails>(member);
 
             return result;

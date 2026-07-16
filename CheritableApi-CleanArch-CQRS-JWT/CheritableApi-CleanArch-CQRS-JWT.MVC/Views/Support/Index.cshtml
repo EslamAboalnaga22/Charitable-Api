@@ -4,9 +4,23 @@
     ViewData["Title"] = "الدعم";
 }
 
-<h3> الدعم</h3>
 
-<a asp-action="create" class="btn btn-info mt-4">اضافة دعم</a>
+<div class="d-flex justify-content-between align-items-center w-100 mb-4" dir="rtl">
+
+    <div class="d-flex flex-column gap-5">
+        <h3 class="m-0">الدعم</h3>
+
+        <a asp-action="create" asp-controller="Home" class="btn btn-info align-self-start">اضافة دعم</a>
+    </div>
+
+    <div>
+        <img src="~/images/رابطة عائلات صرصار.png"
+             alt="Logo Background"
+             class="img-fluid rounded"
+             style="width: 200px; height: 200px; object-fit: contain;">
+    </div>
+
+</div>
 
 <table class="table table-hover mt-4">
     <thead>

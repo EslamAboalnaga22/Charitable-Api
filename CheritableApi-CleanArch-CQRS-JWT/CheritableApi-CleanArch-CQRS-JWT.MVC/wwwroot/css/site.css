@@ -38,4 +38,17 @@ body {
     max-height: 500px;
     border-radius: 8px;
 }
+
+.bg-logo-fixed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* لجعله في منتصف الشاشة تماماً */
+    z-index: -1; /* لضمان بقائه خلف جميع النصوص والأزرار */
+    opacity: 0.08; /* درجة الشفافية (يمكنك جعلها بين 0.05 إلى 0.15 لتكون مريحة للعين) */
+    width: 40vw; /* حجم اللوجو بالنسبة لعرض الشاشة (يتغير تلقائياً مع حجم الشاشة) */
+    max-width: 500px; /* أقصى عرض للوجو على الشاشات الكبيرة */
+    pointer-events: none; /* لمنع المستخدم من التفاعل مع الصورة أو تحديدها بالخطأ */
+    user-select: none;
+}
 /* End Custom Styles*/

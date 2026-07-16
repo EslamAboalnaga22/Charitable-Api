@@ -1,17 +1,16 @@
 ﻿using AutoMapper;
+using AutoMapper.Execution;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Interfaces;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Models;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Response;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.AspNetCore.Identity;
 
 namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
 {
-    public record FinalReportQuery() : IRequest<FinalReportDetails>;
+    public record FinalReportQuery(string UserId) : IRequest<FinalReportDetails>;
 
-    public class FinalReportHandler(IMapper mapper, IAllService<ApplicationUser> allServiceUser, IAllService<Donation> allServiceDonation, IAllService<Expense> allServiceExpense, IAllService<MonthlySupport> allServiceSupport, IAllService<MonthlyRecord> allServiceRecord) : 
+    public class FinalReportHandler(IMapper mapper, IAllService<ApplicationUser> allServiceUser, IAllService<Donation> allServiceDonation, IAllService<Expense> allServiceExpense, IAllService<MonthlySupport> allServiceSupport, IAllService<MonthlyRecord> allServiceRecord, UserManager<ApplicationUser> userManager) : 
         IRequestHandler<FinalReportQuery, FinalReportDetails>
 
     {
@@ -21,9 +20,13 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
         private readonly IAllService<Expense> allServiceExpense = allServiceExpense;
         private readonly IAllService<MonthlySupport> allServiceSupport = allServiceSupport;
         private readonly IAllService<MonthlyRecord> allServiceRecord = allServiceRecord;
-
+        private readonly UserManager<ApplicationUser> userManager = userManager;
         public async Task<FinalReportDetails> Handle(FinalReportQuery request, CancellationToken cancellationToken)
         {
+            var user = await userManager.FindByIdAsync(request.UserId);
+
+            var userDetails = mapper.Map<UserDetails>(user);
+
 
             var donationAmount = await allServiceDonation.GetAmount();
             var expenseAmount = await allServiceExpense.GetAmount();
@@ -65,7 +68,6 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
             });
 
 
-
             var result = new FinalReportDetails
             {
                 DonationAmount = donationAmount,
@@ -75,7 +77,8 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
                 FinalAmount = finalAmount,
                 MonthlyTotals = monthlyTotals.Select(x => (x.Month, x.Amount)),
                 FamiliesWithTotalAmount = familiesWithTotalAmount.Select(x => (x.FamilyName, x.Amount)),
-                MonthlySupportTotals = monthlySupportTotals.Select(x => (x.Month, x.Amount))
+                MonthlySupportTotals = monthlySupportTotals.Select(x => (x.Month, x.Amount)),
+                UserDetails = userDetails
             };
 
             return result;

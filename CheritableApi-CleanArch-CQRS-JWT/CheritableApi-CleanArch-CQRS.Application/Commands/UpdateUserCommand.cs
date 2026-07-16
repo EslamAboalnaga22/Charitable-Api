@@ -13,7 +13,6 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Commands
 
     public class UpdateUserHandler(IAllService<ApplicationUser> allService, IMapper mapper, UserManager<ApplicationUser> userManager) : IRequestHandler<UpdateUserCommand, UserDetails>
     {
-        private readonly IAllService<ApplicationUser> allService = allService;
         private readonly IMapper mapper = mapper;
         private readonly UserManager<ApplicationUser> userManager = userManager;
 
@@ -36,6 +35,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Commands
 
 
             // Roles
+            /// Admin Role
             var hasAdminRole = await userManager.IsInRoleAsync(user, "Admin");
             if (!hasAdminRole && request.MemberRequest.IsAdmin)
             {
@@ -46,6 +46,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Commands
                 await userManager.RemoveFromRoleAsync(user, "Admin");
             }
 
+            /// User Role
             var hasUserRole = await userManager.IsInRoleAsync(user, "User");
             if (!hasUserRole && request.MemberRequest.IsUser)
             {

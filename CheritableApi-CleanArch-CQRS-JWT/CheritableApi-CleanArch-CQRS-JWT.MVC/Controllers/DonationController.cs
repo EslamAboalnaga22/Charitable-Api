@@ -4,10 +4,12 @@ using CheritableApi_CleanArch_CQRS_JWT.Core.Models;
 using CheritableApi_CleanArch_CQRS_JWTApplication.Commands;
 using CheritableApi_CleanArch_CQRS_JWTT.Application.Commands;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class DonationController(IMediator mediator) : Controller
     {
         private readonly IMediator mediator = mediator;

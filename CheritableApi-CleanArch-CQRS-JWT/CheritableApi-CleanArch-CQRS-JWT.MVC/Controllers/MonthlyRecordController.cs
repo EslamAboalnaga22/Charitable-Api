@@ -2,10 +2,12 @@
 using CheritableApi_CleanArch_CQRS_JWT.Application.Queries;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Request;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class MonthlyRecordController(IMediator mediator) : Controller
     {
         private readonly IMediator mediator = mediator;

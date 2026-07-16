@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="FutureWork.txt" />
+    <File Path="Remember.txt" />
+  </Folder>
   <Project Path="CheritableApi-CleanArch-CQRS-JWT.MVC/CheritableApi-CleanArch-CQRS-JWT.MVC.csproj" Id="5b7ef4c1-466d-43ad-9652-b85db62d8d5c" />
   <Project Path="CheritableApi-CleanArch-CQRS.Api/CheritableApi-CleanArch-CQRS-JWT.Api.csproj" />
   <Project Path="CheritableApi-CleanArch-CQRS.Application/CheritableApi-CleanArch-CQRS-JWT.Application.csproj" />

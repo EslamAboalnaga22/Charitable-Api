@@ -3,11 +3,13 @@ using CheritableApi_CleanArch_CQRS_JWT.Application.Queries;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Models;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Request;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ExpenseController(IMediator mediator) : Controller
     {
         private readonly IMediator mediator = mediator;

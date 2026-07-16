@@ -1,6 +1,5 @@
-- Add Roles To Pages [between Admin & User]
-
-- Complete the implementation for user authentication and authorization.
-
 - If U Want , Add Paggination / Search By Name / Filter By FamilyName / ....
+
+- Check The Code For (FinalReportQuery) To Optimize It And Add Caches To Home Page
+
 
