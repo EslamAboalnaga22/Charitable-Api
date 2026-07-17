@@ -12,4 +12,5 @@
   <Project Path="CheritableApi-CleanArch-CQRS.Application/CheritableApi-CleanArch-CQRS.Application.csproj" />
   <Project Path="CheritableApi-CleanArch-CQRS.Core/CheritableApi-CleanArch-CQRS.Core.csproj" />
   <Project Path="CheritableApi-CleanArch-CQRS.Infrastructure/CheritableApi-CleanArch-CQRS.Infrastructure.csproj" />
+  <Project Path="Retry-CircuitBreaker-Using-Polly/Retry-CircuitBreaker-Using-Polly.csproj" Id="40bc7bf4-88f3-4d94-abe0-9e55ff0789c9" />
 </Solution>

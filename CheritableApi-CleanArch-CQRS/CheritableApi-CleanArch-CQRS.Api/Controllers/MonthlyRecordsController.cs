@@ -12,10 +12,19 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
     public class MonthlyRecordsController(IMediator mediator) : ControllerBase
     {
         private readonly IMediator mediator = mediator;
+        private static DateTime _recoveryTime = DateTime.UtcNow;
 
         [HttpGet]
         public async Task<IActionResult> GetAllAsync()
         {
+            //throw new Exception("Eslam");
+            if (_recoveryTime > DateTime.UtcNow)
+                throw new Exception("Service Not Available");
+
+            if (_recoveryTime < DateTime.UtcNow && Random.Shared.Next(1, 4) == 1)
+            {
+                _recoveryTime = DateTime.UtcNow.AddSeconds(60);
+            }
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -23,7 +32,8 @@ namespace CheritableApi_CleanArch_CQRS.Api.Controllers
 
             var result = await mediator.Send(query);
 
-            return Ok(result);
+            //return Ok(result);
+            return StatusCode(500, new { Message = "Service Not Available Monthlty Record" });
         }
 
         [HttpGet("{id:int}")]
