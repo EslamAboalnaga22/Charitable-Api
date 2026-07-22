@@ -20,8 +20,18 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
                 return BadRequest(ModelState);
 
             var query = new GetAllUsersQuery();
-
             var result = await mediator.Send(query);
+
+            var queryFamilies = new GetAllFamilyQuery();
+            var resultFamilies = await mediator.Send(queryFamilies);
+
+            if(result is not null)
+            {
+                for (int i = 0; i < 1; i++)
+                {
+                    result.ElementAt(i).Families = resultFamilies;
+                }
+            }       
 
             return View(result);
         }
@@ -39,6 +49,16 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
             };
 
             return View(viewModel);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetUsersAfterFamilyFilter(int id)
+        {
+            var query = new FilterUsersByFamilyIdQuery(id);
+            var result = await mediator.Send(query);
+
+            return Json(result);
         }
 
         [HttpPost]

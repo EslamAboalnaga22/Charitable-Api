@@ -47,11 +47,6 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
             var queryUsers = new GetAllUsersQuery();
             var resultUsers = await mediator.Send(queryUsers);
 
-            var queryMonthlyRecord = new GetAllMonthlyRecordQuery();
-            var resultMonthlyRecord = await mediator.Send(queryMonthlyRecord);
-
-            //var paidMonths = resultMonthlyRecord.
-
             MonthlyRecordRequest viewModel = new()
             {
                 Members = resultUsers,

@@ -1,4 +1,9 @@
-- If U Want , Add Paggination / Search By Name / Filter By FamilyName / ....
+- If U Want , 
+Add Paggination / 
+Search By Name / 
+Filter By FamilyName /
+Dark Mode /
+ ....
 
 - Check The Code For (FinalReportQuery) To Optimize It And Add Caches To Home Page
 

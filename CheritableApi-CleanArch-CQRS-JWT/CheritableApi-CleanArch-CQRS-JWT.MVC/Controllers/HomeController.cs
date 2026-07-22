@@ -13,10 +13,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
         private readonly IMediator mediator = mediator;
         public async Task<IActionResult> Index()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            if (userId == null)
-                return RedirectToAction("Index");
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
 
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);

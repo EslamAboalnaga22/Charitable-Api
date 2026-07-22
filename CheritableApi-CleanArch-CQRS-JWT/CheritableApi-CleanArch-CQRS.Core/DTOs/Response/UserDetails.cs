@@ -8,5 +8,6 @@
         public int FamilyId { get; set; } 
         public string FamilyName { get; set; } = string.Empty;
         public IEnumerable<MonthlyRecordDetails> MonthlyRecords { get; set; } = [];
+        public IEnumerable<FamilyDetails?> Families { get; set; } = [];
     }
 }

@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using AutoMapper.Execution;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Interfaces;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Models;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Response;
@@ -10,7 +9,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
 {
     public record FinalReportQuery(string UserId) : IRequest<FinalReportDetails>;
 
-    public class FinalReportHandler(IMapper mapper, IAllService<ApplicationUser> allServiceUser, IAllService<Donation> allServiceDonation, IAllService<Expense> allServiceExpense, IAllService<MonthlySupport> allServiceSupport, IAllService<MonthlyRecord> allServiceRecord, UserManager<ApplicationUser> userManager) : 
+    public class FinalReportHandler(IMapper mapper, IAllService<ApplicationUser> allServiceUser, IAllService<Donation> allServiceDonation, IAllService<Expense> allServiceExpense, IAllService<MonthlySupport> allServiceSupport, IAllService<MonthlyRecord> allServiceRecord, UserManager<ApplicationUser> userManager) :
         IRequestHandler<FinalReportQuery, FinalReportDetails>
 
     {
@@ -23,9 +22,15 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
         private readonly UserManager<ApplicationUser> userManager = userManager;
         public async Task<FinalReportDetails> Handle(FinalReportQuery request, CancellationToken cancellationToken)
         {
-            var user = await userManager.FindByIdAsync(request.UserId);
+            var result = new FinalReportDetails();
 
-            var userDetails = mapper.Map<UserDetails>(user);
+            if (!string.IsNullOrEmpty(request.UserId))
+            {
+                var user = await userManager.FindByIdAsync(request.UserId);
+
+                var userDetails = mapper.Map<UserDetails>(user);
+                result.UserDetails = userDetails;
+            }
 
 
             var donationAmount = await allServiceDonation.GetAmount();
@@ -68,18 +73,14 @@ namespace CheritableApi_CleanArch_CQRS_JWT.Application.Queries
             });
 
 
-            var result = new FinalReportDetails
-            {
-                DonationAmount = donationAmount,
-                ExpenseAmount = expenseAmount,
-                MonthlySupportAmount = monthlySupportAmount,
-                MonthlyRecordAmount = monthlyRecordAmount,
-                FinalAmount = finalAmount,
-                MonthlyTotals = monthlyTotals.Select(x => (x.Month, x.Amount)),
-                FamiliesWithTotalAmount = familiesWithTotalAmount.Select(x => (x.FamilyName, x.Amount)),
-                MonthlySupportTotals = monthlySupportTotals.Select(x => (x.Month, x.Amount)),
-                UserDetails = userDetails
-            };
+            result.DonationAmount = donationAmount;
+            result.ExpenseAmount = expenseAmount;
+            result.MonthlySupportAmount = monthlySupportAmount;
+            result.MonthlyRecordAmount = monthlyRecordAmount;
+            result.FinalAmount = finalAmount;
+            result.MonthlyTotals = monthlyTotals.Select(x => (x.Month, x.Amount));
+            result.FamiliesWithTotalAmount = familiesWithTotalAmount.Select(x => (x.FamilyName, x.Amount));
+            result.MonthlySupportTotals = monthlySupportTotals.Select(x => (x.Month, x.Amount));
 
             return result;
         }
