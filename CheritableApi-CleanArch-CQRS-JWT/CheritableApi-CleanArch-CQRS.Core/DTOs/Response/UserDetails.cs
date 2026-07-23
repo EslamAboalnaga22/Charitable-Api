@@ -7,6 +7,7 @@
         public string Image { get; set; } = string.Empty;
         public int FamilyId { get; set; } 
         public string FamilyName { get; set; } = string.Empty;
+        public decimal UsersPages { get; set; }
         public IEnumerable<MonthlyRecordDetails> MonthlyRecords { get; set; } = [];
         public IEnumerable<FamilyDetails?> Families { get; set; } = [];
     }

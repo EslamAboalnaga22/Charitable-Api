@@ -44,7 +44,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            var queryUsers = new GetAllUsersQuery();
+            var queryUsers = new GetAllUsersQuery(0);
             var resultUsers = await mediator.Send(queryUsers);
 
             MonthlyRecordRequest viewModel = new()
@@ -87,7 +87,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var queryUsers = new GetAllUsersQuery();
+            var queryUsers = new GetAllUsersQuery(0);
             var resultUsers = await mediator.Send(queryUsers);
 
             var queryMonthlyRecord = new GetByIdMonthlyRecordQuery(id);

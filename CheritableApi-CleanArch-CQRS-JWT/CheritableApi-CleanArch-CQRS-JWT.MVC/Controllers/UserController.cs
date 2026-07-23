@@ -2,8 +2,10 @@
 using CheritableApi_CleanArch_CQRS_JWT.Application.Queries;
 using CheritableApi_CleanArch_CQRS_JWT.Application.Queries.AuthQuery;
 using CheritableApi_CleanArch_CQRS_JWT.Core.Request;
+using CheritableApi_CleanArch_CQRS_JWT.Core.Response;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
@@ -14,26 +16,47 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
         private readonly IMediator mediator = mediator;
         private readonly IWebHostEnvironment environment = environment;
         private readonly string ImagePath = $"{environment.WebRootPath}/images/members";
-        public async Task<IActionResult> Index()
+
+        [HttpGet("user/{pageNumber:int}/{familyId:int?}")]
+        public async Task<IActionResult> Index(int pageNumber = 1, int familyId = 0)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var query = new GetAllUsersQuery();
-            var result = await mediator.Send(query);
-
+            // for drop down list
             var queryFamilies = new GetAllFamilyQuery();
             var resultFamilies = await mediator.Send(queryFamilies);
 
-            if(result is not null)
-            {
-                for (int i = 0; i < 1; i++)
-                {
-                    result.ElementAt(i).Families = resultFamilies;
-                }
-            }       
+            var query = new GetAllUsersQuery(pageNumber, familyId);
+            var result = await mediator.Send(query);
+
+
+            var firstUser = result.FirstOrDefault();
+
+            firstUser?.Families = resultFamilies;
 
             return View(result);
+
+
+
+            //IEnumerable<UserDetails> result = [];
+
+            //if (familyId.HasValue)
+            //{
+            //    var queryFilter = new FilterUsersByFamilyIdQuery(familyId.Value);
+            //    result = await mediator.Send(queryFilter);
+            //}
+
+            //if (!result.Any())
+            //{
+            //    var query = new GetAllUsersQuery(pageNumber);
+            //    result = await mediator.Send(query);
+
+            //}
+
+
+            //return View(result);
+
         }
 
         [HttpGet]
@@ -51,16 +74,6 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
             return View(viewModel);
         }
 
-        [HttpGet]
-        [AllowAnonymous]
-        public async Task<IActionResult> GetUsersAfterFamilyFilter(int id)
-        {
-            var query = new FilterUsersByFamilyIdQuery(id);
-            var result = await mediator.Send(query);
-
-            return Json(result);
-        }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateUserRequest request)
@@ -68,14 +81,14 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
             if (!ModelState.IsValid)
                 return View(request);
 
-            var command = new AddUserCommand(request,ImagePath);
+            var command = new AddUserCommand(request, ImagePath);
 
             var result = await mediator.Send(command);
 
             if (!result.IdentityResult.Succeeded)
                 return BadRequest(result.Message);
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), "user" ,new { pageNumber = 1 });
         }
 
         [HttpGet]
@@ -118,7 +131,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
             if (result == null)
                 return BadRequest();
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), "user", new { pageNumber = 1 });
         }
 
         public async Task<IActionResult> Delete(int id)
@@ -133,7 +146,7 @@ namespace CheritableApi_CleanArch_CQRS_JWT.MVC.Controllers
             if (result == null)
                 return BadRequest();
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), "user", new { pageNumber = 1 });
         }
     }
 }
