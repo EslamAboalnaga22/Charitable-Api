@@ -1,8 +1,8 @@
 - If U Want , 
-Add Paggination / {update filter by familyname after added pagination}
+[Done]Add Paggination / {update filter by familyname after added pagination}
 [Done] Search By Name / 
 [Done] Filter By FamilyName /
-Dark Mode /
+[Done] Dark Mode /
  ....
 
 - Check The Code For (FinalReportQuery) To Optimize It And Add Caches To Home Page
